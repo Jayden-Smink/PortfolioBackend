@@ -39,7 +39,9 @@ public static class ProjectEndpoints
                 }
 
                 return Results.Ok(project);
-            });
+            })
+            .RequireAuthorization(policy =>
+                    policy.RequireRole("Editor", "Admin"));
 
         // Nieuw project toevoegen
         app.MapPost("/api/projects",
@@ -49,7 +51,9 @@ public static class ProjectEndpoints
 
                 return Results.Created(
                     $"/api/projects/{project.Id}", project);
-            });
+            })
+            .RequireAuthorization(policy =>
+                policy.RequireRole("Editor", "Admin"));
 
         // Project verwijderen
         app.MapDelete("/api/projects/{id:int}",
@@ -63,6 +67,8 @@ public static class ProjectEndpoints
                 }
 
                 return Results.NoContent();
-            });
+            })
+            .RequireAuthorization(policy =>
+                policy.RequireRole("Editor", "Admin"));
     }
 }

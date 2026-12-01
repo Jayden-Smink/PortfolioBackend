@@ -1,15 +1,14 @@
-
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Portfolio.Models;
 
-public class PortfolioDbContext : DbContext
+public class PortfolioDbContext : IdentityDbContext<ApplicationUser>
 {
-    // Database-instellingen ontvangen
     public PortfolioDbContext(DbContextOptions<PortfolioDbContext> options)
         : base(options)
     {
     }
 
-    // Databasetabellen
     public DbSet<Project> Projects { get; set; }
     public DbSet<Blogpost> Blogposts { get; set; }
 }
